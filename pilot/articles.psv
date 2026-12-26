@@ -1,0 +1,18 @@
+K01|Desk|Login|Password login lockout|Wait for the lockout timer to clear. Use the password reset link once and retry in a private window.
+K02|Desk|Login|SSO sign-in loop|Compare the identity provider callback with the Desk sign-in URL. Ask an administrator to review the SSO event time.
+K03|Relay|Authentication|API 401 expired token|Check the token expiry time. Request a fresh token through the approved client and retry one read.
+K04|Relay|Authentication|OAuth invalid scope|Compare the requested OAuth scope with the app grant. Request only the missing scope through an administrator.
+K05|Desk|Permissions|Export permission denied|Ask the role owner to review the Export permission. Retry with a small filtered view after access is confirmed.
+K06|Desk|Permissions|Read only role|Compare the assigned role with the object edit policy. Have the owner review the specific edit grant.
+K07|Desk|Subscription|Seat limit reached|Compare assigned seats with the plan allowance. Ask the billing owner to review unused assignments.
+K08|Desk|Subscription|Plan renewal expired|Open Billing and check the renewal date. Ask the billing owner to confirm the invoice state.
+K09|Vault|Import|CSV header mismatch|Download a fresh CSV template. Match the header names and validate a two-row sample before import.
+K10|Vault|Import|Import date format|Convert date fields to YYYY-MM-DD. Run a preview on two sample rows and inspect rejected fields.
+K11|Desk|Configuration|Timezone configuration|Compare the profile timezone with workspace defaults. Preview a scheduled report in the intended timezone.
+K12|Desk|Configuration|Routing rule order|Inspect the first matching routing rule. Test a sample ticket in the rule preview before changing order.
+K13|Relay|Rate limit|API 429 rate limit|Pause the worker for the Retry-After interval. Resume with lower concurrency and check quota headers.
+K14|Relay|Integration|Webhook delivery timeout|Check receiver latency against the delivery log. Test one event in staging and confirm a timely acknowledgement.
+K15|Vault|Missing records|Missing records after filter|Clear saved filters and search by record ID. Check archive visibility with the record owner.
+K16|Desk|Usage|Dashboard sharing guide|Open the dashboard sharing panel. Preview viewer access and select an approved team.
+K17|Relay|Integration|Connector sync mapping|Compare connector field mappings with the target schema. Preview a single sync in staging.
+K18|Vault|Missing records|Archived records missing|Search the archive by record ID. Ask the record owner to verify retention before requesting restoration.

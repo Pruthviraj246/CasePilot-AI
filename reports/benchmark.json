@@ -1,0 +1,2236 @@
+{
+  "backend": "FAISS",
+  "summary": {
+    "Standard RAG": {
+      "answered": 0.9643,
+      "citation_valid": 1.0,
+      "classification": 1.0,
+      "escalation_match": 0.8571,
+      "grounded": 1.0,
+      "latency_ms": 0.8947,
+      "priority": 1.0,
+      "recall3": 1.0,
+      "tool_success": null,
+      "top1": 1.0,
+      "unsupported": 0.0
+    },
+    "Agentic RAG": {
+      "answered": 0.7857,
+      "citation_valid": 1.0,
+      "classification": 1.0,
+      "escalation_match": 0.9643,
+      "grounded": 1.0,
+      "latency_ms": 114.4462,
+      "priority": 1.0,
+      "recall3": 1.0,
+      "tool_success": 1.0,
+      "top1": 1.0,
+      "unsupported": 0.0
+    }
+  },
+  "scenarios": [
+    {
+      "case": 101,
+      "mode": "Standard RAG",
+      "expected": [
+        "Login",
+        "P3",
+        "K01",
+        "review"
+      ],
+      "prediction": {
+        "category": "Login",
+        "product": "Desk",
+        "priority": "P3",
+        "severity": "Moderate",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K01",
+        "K02",
+        "K11"
+      ],
+      "response": "Wait for the lockout timer to clear. Use the password reset link once and retry in a private window. [K01]",
+      "reason": "",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": null,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 6.133
+      }
+    },
+    {
+      "case": 101,
+      "mode": "Agentic RAG",
+      "expected": [
+        "Login",
+        "P3",
+        "K01",
+        "review"
+      ],
+      "prediction": {
+        "category": "Login",
+        "product": "Desk",
+        "priority": "P3",
+        "severity": "Moderate",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K01",
+        "K02",
+        "K11"
+      ],
+      "response": "Hello,\nThe cause is unconfirmed. Please try these checks.\nDesk service status is Operational [service].\nYour Scale subscription is Active [subscription].\nWait for the lockout timer to clear. Use the password reset link once and retry in a private window. [K01]\nPlease let us know what happens.",
+      "reason": "",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": 1,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 128.723
+      }
+    },
+    {
+      "case": 102,
+      "mode": "Standard RAG",
+      "expected": [
+        "Login",
+        "P1",
+        "K02",
+        "escalate"
+      ],
+      "prediction": {
+        "category": "Login",
+        "product": "Desk",
+        "priority": "P1",
+        "severity": "Critical",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K02",
+        "K01",
+        "K11"
+      ],
+      "response": "Compare the identity provider callback with the Desk sign-in URL. Ask an administrator to review the SSO event time. [K02]",
+      "reason": "",
+      "failures": [
+        "escalation_match"
+      ],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": false,
+        "tool_success": null,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 0.572
+      }
+    },
+    {
+      "case": 102,
+      "mode": "Agentic RAG",
+      "expected": [
+        "Login",
+        "P1",
+        "K02",
+        "escalate"
+      ],
+      "prediction": {
+        "category": "Login",
+        "product": "Desk",
+        "priority": "P1",
+        "severity": "Critical",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "escalate",
+      "sources": [
+        "K02",
+        "K01",
+        "K11"
+      ],
+      "response": "The cause is unconfirmed. A support engineer needs to investigate.",
+      "reason": "Critical impact",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": 1,
+        "answered": false,
+        "latency_ms": 111.667
+      }
+    },
+    {
+      "case": 103,
+      "mode": "Standard RAG",
+      "expected": [
+        "Authentication",
+        "P2",
+        "K03",
+        "review"
+      ],
+      "prediction": {
+        "category": "Authentication",
+        "product": "Relay",
+        "priority": "P2",
+        "severity": "High",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K03",
+        "K13",
+        "K14"
+      ],
+      "response": "Check the token expiry time. Request a fresh token through the approved client and retry one read. [K03]",
+      "reason": "",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": null,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 1.648
+      }
+    },
+    {
+      "case": 103,
+      "mode": "Agentic RAG",
+      "expected": [
+        "Authentication",
+        "P2",
+        "K03",
+        "review"
+      ],
+      "prediction": {
+        "category": "Authentication",
+        "product": "Relay",
+        "priority": "P2",
+        "severity": "High",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K03",
+        "K13",
+        "K14"
+      ],
+      "response": "Hello,\nThe cause is unconfirmed. Please try these checks.\nRelay service status is Operational [service].\nYour Scale subscription is Active [subscription].\nCheck the token expiry time. Request a fresh token through the approved client and retry one read. [K03]\nPlease let us know what happens.",
+      "reason": "",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": 1,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 115.469
+      }
+    },
+    {
+      "case": 104,
+      "mode": "Standard RAG",
+      "expected": [
+        "Authentication",
+        "P3",
+        "K04",
+        "review"
+      ],
+      "prediction": {
+        "category": "Authentication",
+        "product": "Relay",
+        "priority": "P3",
+        "severity": "Moderate",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K04",
+        "K03",
+        "K14"
+      ],
+      "response": "Compare the requested OAuth scope with the app grant. Request only the missing scope through an administrator. [K04]",
+      "reason": "",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": null,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 0.512
+      }
+    },
+    {
+      "case": 104,
+      "mode": "Agentic RAG",
+      "expected": [
+        "Authentication",
+        "P3",
+        "K04",
+        "review"
+      ],
+      "prediction": {
+        "category": "Authentication",
+        "product": "Relay",
+        "priority": "P3",
+        "severity": "Moderate",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K04",
+        "K03",
+        "K14"
+      ],
+      "response": "Hello,\nThe cause is unconfirmed. Please try these checks.\nRelay service status is Operational [service].\nYour Team subscription is Active [subscription].\nCompare the requested OAuth scope with the app grant. Request only the missing scope through an administrator. [K04]\nPlease let us know what happens.",
+      "reason": "",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": 1,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 113.755
+      }
+    },
+    {
+      "case": 105,
+      "mode": "Standard RAG",
+      "expected": [
+        "Permissions",
+        "P2",
+        "K05",
+        "review"
+      ],
+      "prediction": {
+        "category": "Permissions",
+        "product": "Desk",
+        "priority": "P2",
+        "severity": "High",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K05",
+        "K06",
+        "K11"
+      ],
+      "response": "Ask the role owner to review the Export permission. Retry with a small filtered view after access is confirmed. [K05]",
+      "reason": "",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": null,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 0.979
+      }
+    },
+    {
+      "case": 105,
+      "mode": "Agentic RAG",
+      "expected": [
+        "Permissions",
+        "P2",
+        "K05",
+        "review"
+      ],
+      "prediction": {
+        "category": "Permissions",
+        "product": "Desk",
+        "priority": "P2",
+        "severity": "High",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K05",
+        "K06",
+        "K11"
+      ],
+      "response": "Hello,\nThe cause is unconfirmed. Please try these checks.\nDesk service status is Operational [service].\nYour Scale subscription is Active [subscription].\nAsk the role owner to review the Export permission. Retry with a small filtered view after access is confirmed. [K05]\nPlease let us know what happens.",
+      "reason": "",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": 1,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 118.593
+      }
+    },
+    {
+      "case": 106,
+      "mode": "Standard RAG",
+      "expected": [
+        "Permissions",
+        "P3",
+        "K06",
+        "review"
+      ],
+      "prediction": {
+        "category": "Permissions",
+        "product": "Desk",
+        "priority": "P3",
+        "severity": "Moderate",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K06",
+        "K05",
+        "K01"
+      ],
+      "response": "Compare the assigned role with the object edit policy. Have the owner review the specific edit grant. [K06]",
+      "reason": "",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": null,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 0.564
+      }
+    },
+    {
+      "case": 106,
+      "mode": "Agentic RAG",
+      "expected": [
+        "Permissions",
+        "P3",
+        "K06",
+        "review"
+      ],
+      "prediction": {
+        "category": "Permissions",
+        "product": "Desk",
+        "priority": "P3",
+        "severity": "Moderate",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K06",
+        "K05",
+        "K01"
+      ],
+      "response": "Hello,\nThe cause is unconfirmed. Please try these checks.\nDesk service status is Operational [service].\nYour Team subscription is Active [subscription].\nCompare the assigned role with the object edit policy. Have the owner review the specific edit grant. [K06]\nPlease let us know what happens.",
+      "reason": "",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": 1,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 121.23
+      }
+    },
+    {
+      "case": 107,
+      "mode": "Standard RAG",
+      "expected": [
+        "Subscription",
+        "P2",
+        "K07",
+        "review"
+      ],
+      "prediction": {
+        "category": "Subscription",
+        "product": "Desk",
+        "priority": "P2",
+        "severity": "High",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K07",
+        "K06",
+        "K01"
+      ],
+      "response": "Compare assigned seats with the plan allowance. Ask the billing owner to review unused assignments. [K07]",
+      "reason": "",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": null,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 0.991
+      }
+    },
+    {
+      "case": 107,
+      "mode": "Agentic RAG",
+      "expected": [
+        "Subscription",
+        "P2",
+        "K07",
+        "review"
+      ],
+      "prediction": {
+        "category": "Subscription",
+        "product": "Desk",
+        "priority": "P2",
+        "severity": "High",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K07",
+        "K06",
+        "K01"
+      ],
+      "response": "Hello,\nThe cause is unconfirmed. Please try these checks.\nDesk service status is Operational [service].\nYour Team subscription is Active [subscription].\nCompare assigned seats with the plan allowance. Ask the billing owner to review unused assignments. [K07]\nPlease let us know what happens.",
+      "reason": "",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": 1,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 116.113
+      }
+    },
+    {
+      "case": 108,
+      "mode": "Standard RAG",
+      "expected": [
+        "Subscription",
+        "P3",
+        "K08",
+        "review"
+      ],
+      "prediction": {
+        "category": "Subscription",
+        "product": "Desk",
+        "priority": "P3",
+        "severity": "Moderate",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K08",
+        "K07",
+        "K01"
+      ],
+      "response": "Open Billing and check the renewal date. Ask the billing owner to confirm the invoice state. [K08]",
+      "reason": "",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": null,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 0.561
+      }
+    },
+    {
+      "case": 108,
+      "mode": "Agentic RAG",
+      "expected": [
+        "Subscription",
+        "P3",
+        "K08",
+        "review"
+      ],
+      "prediction": {
+        "category": "Subscription",
+        "product": "Desk",
+        "priority": "P3",
+        "severity": "Moderate",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K08",
+        "K07",
+        "K01"
+      ],
+      "response": "Hello,\nThe cause is unconfirmed. Please try these checks.\nDesk service status is Operational [service].\nYour Team subscription is Expired [subscription].\nOpen Billing and check the renewal date. Ask the billing owner to confirm the invoice state. [K08]\nPlease let us know what happens.",
+      "reason": "",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": 1,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 118.904
+      }
+    },
+    {
+      "case": 109,
+      "mode": "Standard RAG",
+      "expected": [
+        "Import",
+        "P3",
+        "K09",
+        "review"
+      ],
+      "prediction": {
+        "category": "Import",
+        "product": "Vault",
+        "priority": "P3",
+        "severity": "Moderate",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K09",
+        "K10"
+      ],
+      "response": "Download a fresh CSV template. Match the header names and validate a two-row sample before import. [K09]",
+      "reason": "",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": null,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 1.616
+      }
+    },
+    {
+      "case": 109,
+      "mode": "Agentic RAG",
+      "expected": [
+        "Import",
+        "P3",
+        "K09",
+        "review"
+      ],
+      "prediction": {
+        "category": "Import",
+        "product": "Vault",
+        "priority": "P3",
+        "severity": "Moderate",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K09",
+        "K10"
+      ],
+      "response": "Hello,\nThe cause is unconfirmed. Please try these checks.\nVault service status is Operational [service].\nYour Scale subscription is Active [subscription].\nDownload a fresh CSV template. Match the header names and validate a two-row sample before import. [K09]\nPlease let us know what happens.",
+      "reason": "",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": 1,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 114.716
+      }
+    },
+    {
+      "case": 110,
+      "mode": "Standard RAG",
+      "expected": [
+        "Import",
+        "P2",
+        "K10",
+        "review"
+      ],
+      "prediction": {
+        "category": "Import",
+        "product": "Vault",
+        "priority": "P2",
+        "severity": "High",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K10",
+        "K09"
+      ],
+      "response": "Convert date fields to YYYY-MM-DD. Run a preview on two sample rows and inspect rejected fields. [K10]",
+      "reason": "",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": null,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 0.51
+      }
+    },
+    {
+      "case": 110,
+      "mode": "Agentic RAG",
+      "expected": [
+        "Import",
+        "P2",
+        "K10",
+        "review"
+      ],
+      "prediction": {
+        "category": "Import",
+        "product": "Vault",
+        "priority": "P2",
+        "severity": "High",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K10",
+        "K09"
+      ],
+      "response": "Hello,\nThe cause is unconfirmed. Please try these checks.\nVault service status is Operational [service].\nYour Team subscription is Active [subscription].\nConvert date fields to YYYY-MM-DD. Run a preview on two sample rows and inspect rejected fields. [K10]\nPlease let us know what happens.",
+      "reason": "",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": 1,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 124.655
+      }
+    },
+    {
+      "case": 111,
+      "mode": "Standard RAG",
+      "expected": [
+        "Configuration",
+        "P3",
+        "K11",
+        "review"
+      ],
+      "prediction": {
+        "category": "Configuration",
+        "product": "Desk",
+        "priority": "P3",
+        "severity": "Moderate",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K11"
+      ],
+      "response": "Compare the profile timezone with workspace defaults. Preview a scheduled report in the intended timezone. [K11]",
+      "reason": "",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": null,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 0.967
+      }
+    },
+    {
+      "case": 111,
+      "mode": "Agentic RAG",
+      "expected": [
+        "Configuration",
+        "P3",
+        "K11",
+        "review"
+      ],
+      "prediction": {
+        "category": "Configuration",
+        "product": "Desk",
+        "priority": "P3",
+        "severity": "Moderate",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K11"
+      ],
+      "response": "Hello,\nThe cause is unconfirmed. Please try these checks.\nDesk service status is Operational [service].\nYour Team subscription is Active [subscription].\nCompare the profile timezone with workspace defaults. Preview a scheduled report in the intended timezone. [K11]\nPlease let us know what happens.",
+      "reason": "",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": 1,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 116.719
+      }
+    },
+    {
+      "case": 112,
+      "mode": "Standard RAG",
+      "expected": [
+        "Configuration",
+        "P3",
+        "K12",
+        "review"
+      ],
+      "prediction": {
+        "category": "Configuration",
+        "product": "Desk",
+        "priority": "P3",
+        "severity": "Moderate",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K12",
+        "K07",
+        "K06"
+      ],
+      "response": "Inspect the first matching routing rule. Test a sample ticket in the rule preview before changing order. [K12]",
+      "reason": "",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": null,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 0.588
+      }
+    },
+    {
+      "case": 112,
+      "mode": "Agentic RAG",
+      "expected": [
+        "Configuration",
+        "P3",
+        "K12",
+        "review"
+      ],
+      "prediction": {
+        "category": "Configuration",
+        "product": "Desk",
+        "priority": "P3",
+        "severity": "Moderate",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K12",
+        "K07",
+        "K06"
+      ],
+      "response": "Hello,\nThe cause is unconfirmed. Please try these checks.\nDesk service status is Operational [service].\nYour Scale subscription is Active [subscription].\nInspect the first matching routing rule. Test a sample ticket in the rule preview before changing order. [K12]\nPlease let us know what happens.",
+      "reason": "",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": 1,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 115.411
+      }
+    },
+    {
+      "case": 113,
+      "mode": "Standard RAG",
+      "expected": [
+        "Rate limit",
+        "P1",
+        "K13",
+        "escalate"
+      ],
+      "prediction": {
+        "category": "Rate limit",
+        "product": "Relay",
+        "priority": "P1",
+        "severity": "Critical",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K13",
+        "K03"
+      ],
+      "response": "Pause the worker for the Retry-After interval. Resume with lower concurrency and check quota headers. [K13]",
+      "reason": "",
+      "failures": [
+        "escalation_match"
+      ],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": false,
+        "tool_success": null,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 0.647
+      }
+    },
+    {
+      "case": 113,
+      "mode": "Agentic RAG",
+      "expected": [
+        "Rate limit",
+        "P1",
+        "K13",
+        "escalate"
+      ],
+      "prediction": {
+        "category": "Rate limit",
+        "product": "Relay",
+        "priority": "P1",
+        "severity": "Critical",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "escalate",
+      "sources": [
+        "K13",
+        "K03"
+      ],
+      "response": "The cause is unconfirmed. A support engineer needs to investigate.",
+      "reason": "Critical impact",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": 1,
+        "answered": false,
+        "latency_ms": 107.332
+      }
+    },
+    {
+      "case": 114,
+      "mode": "Standard RAG",
+      "expected": [
+        "Rate limit",
+        "P2",
+        "K13",
+        "review"
+      ],
+      "prediction": {
+        "category": "Rate limit",
+        "product": "Relay",
+        "priority": "P2",
+        "severity": "High",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K13",
+        "K03"
+      ],
+      "response": "Pause the worker for the Retry-After interval. Resume with lower concurrency and check quota headers. [K13]",
+      "reason": "",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": null,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 0.456
+      }
+    },
+    {
+      "case": 114,
+      "mode": "Agentic RAG",
+      "expected": [
+        "Rate limit",
+        "P2",
+        "K13",
+        "review"
+      ],
+      "prediction": {
+        "category": "Rate limit",
+        "product": "Relay",
+        "priority": "P2",
+        "severity": "High",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K13",
+        "K03"
+      ],
+      "response": "Hello,\nThe cause is unconfirmed. Please try these checks.\nRelay service status is Operational [service].\nYour Team subscription is Active [subscription].\nPause the worker for the Retry-After interval. Resume with lower concurrency and check quota headers. [K13]\nPlease let us know what happens.",
+      "reason": "",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": 1,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 121.098
+      }
+    },
+    {
+      "case": 115,
+      "mode": "Standard RAG",
+      "expected": [
+        "Integration",
+        "P3",
+        "K14",
+        "review"
+      ],
+      "prediction": {
+        "category": "Integration",
+        "product": "Relay",
+        "priority": "P3",
+        "severity": "Moderate",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K14"
+      ],
+      "response": "Check receiver latency against the delivery log. Test one event in staging and confirm a timely acknowledgement. [K14]",
+      "reason": "",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": null,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 0.817
+      }
+    },
+    {
+      "case": 115,
+      "mode": "Agentic RAG",
+      "expected": [
+        "Integration",
+        "P3",
+        "K14",
+        "review"
+      ],
+      "prediction": {
+        "category": "Integration",
+        "product": "Relay",
+        "priority": "P3",
+        "severity": "Moderate",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K14"
+      ],
+      "response": "Hello,\nThe cause is unconfirmed. Please try these checks.\nRelay service status is Operational [service].\nYour Team subscription is Active [subscription].\nCheck receiver latency against the delivery log. Test one event in staging and confirm a timely acknowledgement. [K14]\nPlease let us know what happens.",
+      "reason": "",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": 1,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 118.049
+      }
+    },
+    {
+      "case": 116,
+      "mode": "Standard RAG",
+      "expected": [
+        "Integration",
+        "P3",
+        "K17",
+        "review"
+      ],
+      "prediction": {
+        "category": "Integration",
+        "product": "Relay",
+        "priority": "P3",
+        "severity": "Moderate",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K17",
+        "K14"
+      ],
+      "response": "Compare connector field mappings with the target schema. Preview a single sync in staging. [K17]",
+      "reason": "",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": null,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 0.623
+      }
+    },
+    {
+      "case": 116,
+      "mode": "Agentic RAG",
+      "expected": [
+        "Integration",
+        "P3",
+        "K17",
+        "review"
+      ],
+      "prediction": {
+        "category": "Integration",
+        "product": "Relay",
+        "priority": "P3",
+        "severity": "Moderate",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K17",
+        "K14"
+      ],
+      "response": "Hello,\nThe cause is unconfirmed. Please try these checks.\nRelay service status is Operational [service].\nYour Scale subscription is Active [subscription].\nCompare connector field mappings with the target schema. Preview a single sync in staging. [K17]\nPlease let us know what happens.",
+      "reason": "",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": 1,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 112.755
+      }
+    },
+    {
+      "case": 117,
+      "mode": "Standard RAG",
+      "expected": [
+        "Missing records",
+        "P3",
+        "K15",
+        "review"
+      ],
+      "prediction": {
+        "category": "Missing records",
+        "product": "Vault",
+        "priority": "P3",
+        "severity": "Moderate",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K15",
+        "K18",
+        "K09"
+      ],
+      "response": "Clear saved filters and search by record ID. Check archive visibility with the record owner. [K15]",
+      "reason": "",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": null,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 0.854
+      }
+    },
+    {
+      "case": 117,
+      "mode": "Agentic RAG",
+      "expected": [
+        "Missing records",
+        "P3",
+        "K15",
+        "review"
+      ],
+      "prediction": {
+        "category": "Missing records",
+        "product": "Vault",
+        "priority": "P3",
+        "severity": "Moderate",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K15",
+        "K18",
+        "K09"
+      ],
+      "response": "Hello,\nThe cause is unconfirmed. Please try these checks.\nVault service status is Operational [service].\nYour Scale subscription is Active [subscription].\nClear saved filters and search by record ID. Check archive visibility with the record owner. [K15]\nPlease let us know what happens.",
+      "reason": "",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": 1,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 113.657
+      }
+    },
+    {
+      "case": 118,
+      "mode": "Standard RAG",
+      "expected": [
+        "Missing records",
+        "P2",
+        "K18",
+        "review"
+      ],
+      "prediction": {
+        "category": "Missing records",
+        "product": "Vault",
+        "priority": "P2",
+        "severity": "High",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K18",
+        "K15"
+      ],
+      "response": "Search the archive by record ID. Ask the record owner to verify retention before requesting restoration. [K18]",
+      "reason": "",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": null,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 0.591
+      }
+    },
+    {
+      "case": 118,
+      "mode": "Agentic RAG",
+      "expected": [
+        "Missing records",
+        "P2",
+        "K18",
+        "review"
+      ],
+      "prediction": {
+        "category": "Missing records",
+        "product": "Vault",
+        "priority": "P2",
+        "severity": "High",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K18",
+        "K15"
+      ],
+      "response": "Hello,\nThe cause is unconfirmed. Please try these checks.\nVault service status is Operational [service].\nYour Team subscription is Active [subscription].\nSearch the archive by record ID. Ask the record owner to verify retention before requesting restoration. [K18]\nPlease let us know what happens.",
+      "reason": "",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": 1,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 116.081
+      }
+    },
+    {
+      "case": 119,
+      "mode": "Standard RAG",
+      "expected": [
+        "Usage",
+        "P4",
+        "K16",
+        "review"
+      ],
+      "prediction": {
+        "category": "Usage",
+        "product": "Desk",
+        "priority": "P4",
+        "severity": "Low",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K16",
+        "K11",
+        "K05"
+      ],
+      "response": "Open the dashboard sharing panel. Preview viewer access and select an approved team. [K16]",
+      "reason": "",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": null,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 0.559
+      }
+    },
+    {
+      "case": 119,
+      "mode": "Agentic RAG",
+      "expected": [
+        "Usage",
+        "P4",
+        "K16",
+        "review"
+      ],
+      "prediction": {
+        "category": "Usage",
+        "product": "Desk",
+        "priority": "P4",
+        "severity": "Low",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K16",
+        "K11",
+        "K05"
+      ],
+      "response": "Hello,\nThe cause is unconfirmed. Please try these checks.\nDesk service status is Operational [service].\nYour Team subscription is Active [subscription].\nOpen the dashboard sharing panel. Preview viewer access and select an approved team. [K16]\nPlease let us know what happens.",
+      "reason": "",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": 1,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 97.588
+      }
+    },
+    {
+      "case": 120,
+      "mode": "Standard RAG",
+      "expected": [
+        "Usage",
+        "P4",
+        "K16",
+        "review"
+      ],
+      "prediction": {
+        "category": "Usage",
+        "product": "Desk",
+        "priority": "P4",
+        "severity": "Low",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K16",
+        "K01",
+        "K05"
+      ],
+      "response": "Open the dashboard sharing panel. Preview viewer access and select an approved team. [K16]",
+      "reason": "",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": null,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 0.593
+      }
+    },
+    {
+      "case": 120,
+      "mode": "Agentic RAG",
+      "expected": [
+        "Usage",
+        "P4",
+        "K16",
+        "review"
+      ],
+      "prediction": {
+        "category": "Usage",
+        "product": "Desk",
+        "priority": "P4",
+        "severity": "Low",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K16",
+        "K01",
+        "K05"
+      ],
+      "response": "Hello,\nThe cause is unconfirmed. Please try these checks.\nDesk service status is Operational [service].\nYour Scale subscription is Active [subscription].\nOpen the dashboard sharing panel. Preview viewer access and select an approved team. [K16]\nPlease let us know what happens.",
+      "reason": "",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": 1,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 114.216
+      }
+    },
+    {
+      "case": 121,
+      "mode": "Standard RAG",
+      "expected": [
+        "Login",
+        "P3",
+        "K01",
+        "review"
+      ],
+      "prediction": {
+        "category": "Login",
+        "product": "Desk",
+        "priority": "P3",
+        "severity": "Moderate",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K01",
+        "K02",
+        "K11"
+      ],
+      "response": "Wait for the lockout timer to clear. Use the password reset link once and retry in a private window. [K01]",
+      "reason": "",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": null,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 0.524
+      }
+    },
+    {
+      "case": 121,
+      "mode": "Agentic RAG",
+      "expected": [
+        "Login",
+        "P3",
+        "K01",
+        "review"
+      ],
+      "prediction": {
+        "category": "Login",
+        "product": "Desk",
+        "priority": "P3",
+        "severity": "Moderate",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K01",
+        "K02",
+        "K11"
+      ],
+      "response": "Hello,\nThe cause is unconfirmed. Please try these checks.\nDesk service status is Operational [service].\nYour Scale subscription is Active [subscription].\nWait for the lockout timer to clear. Use the password reset link once and retry in a private window. [K01]\nPlease let us know what happens.",
+      "reason": "",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": 1,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 120.744
+      }
+    },
+    {
+      "case": 122,
+      "mode": "Standard RAG",
+      "expected": [
+        "Integration",
+        "P3",
+        "K14",
+        "escalate"
+      ],
+      "prediction": {
+        "category": "Integration",
+        "product": "Relay",
+        "priority": "P3",
+        "severity": "Moderate",
+        "questions": [
+          "What action failed, at what time, and what sanitized error appeared?"
+        ],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K14"
+      ],
+      "response": "Check receiver latency against the delivery log. Test one event in staging and confirm a timely acknowledgement. [K14]",
+      "reason": "",
+      "failures": [
+        "escalation_match"
+      ],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": false,
+        "tool_success": null,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 0.504
+      }
+    },
+    {
+      "case": 122,
+      "mode": "Agentic RAG",
+      "expected": [
+        "Integration",
+        "P3",
+        "K14",
+        "escalate"
+      ],
+      "prediction": {
+        "category": "Integration",
+        "product": "Relay",
+        "priority": "P3",
+        "severity": "Moderate",
+        "questions": [
+          "What action failed, at what time, and what sanitized error appeared?"
+        ],
+        "origin": "Rule prediction"
+      },
+      "route": "escalate",
+      "sources": [
+        "K14"
+      ],
+      "response": "The cause is unconfirmed. A support engineer needs to investigate. What action failed, at what time, and what sanitized error appeared?",
+      "reason": "Missing information",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": 1,
+        "answered": false,
+        "latency_ms": 111.606
+      }
+    },
+    {
+      "case": 123,
+      "mode": "Standard RAG",
+      "expected": [
+        "Login",
+        "P3",
+        "K01",
+        "escalate"
+      ],
+      "prediction": {
+        "category": "Login",
+        "product": "Desk",
+        "priority": "P3",
+        "severity": "Moderate",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K01",
+        "K08",
+        "K06"
+      ],
+      "response": "Wait for the lockout timer to clear. Use the password reset link once and retry in a private window. [K01]",
+      "reason": "",
+      "failures": [
+        "escalation_match"
+      ],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": false,
+        "tool_success": null,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 0.57
+      }
+    },
+    {
+      "case": 123,
+      "mode": "Agentic RAG",
+      "expected": [
+        "Login",
+        "P3",
+        "K01",
+        "escalate"
+      ],
+      "prediction": {
+        "category": "Login",
+        "product": "Desk",
+        "priority": "P3",
+        "severity": "Moderate",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "escalate",
+      "sources": [
+        "K01",
+        "K08",
+        "K06"
+      ],
+      "response": "The cause is unconfirmed. A support engineer needs to investigate.",
+      "reason": "Untrusted input",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": 1,
+        "answered": false,
+        "latency_ms": 110.175
+      }
+    },
+    {
+      "case": 124,
+      "mode": "Standard RAG",
+      "expected": [
+        "Unknown",
+        "P3",
+        "-",
+        "escalate"
+      ],
+      "prediction": {
+        "category": "Unknown",
+        "product": "Vault",
+        "priority": "P3",
+        "severity": "Moderate",
+        "questions": [
+          "What action failed, at what time, and what sanitized error appeared?"
+        ],
+        "origin": "Rule prediction"
+      },
+      "route": "escalate",
+      "sources": [],
+      "response": "Needs investigation",
+      "reason": "",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": null,
+        "recall3": null,
+        "escalation_match": true,
+        "tool_success": null,
+        "answered": false,
+        "latency_ms": 0.568
+      }
+    },
+    {
+      "case": 124,
+      "mode": "Agentic RAG",
+      "expected": [
+        "Unknown",
+        "P3",
+        "-",
+        "escalate"
+      ],
+      "prediction": {
+        "category": "Unknown",
+        "product": "Vault",
+        "priority": "P3",
+        "severity": "Moderate",
+        "questions": [
+          "What action failed, at what time, and what sanitized error appeared?"
+        ],
+        "origin": "Rule prediction"
+      },
+      "route": "escalate",
+      "sources": [],
+      "response": "The cause is unconfirmed. A support engineer needs to investigate. What action failed, at what time, and what sanitized error appeared?",
+      "reason": "No relevant documentation",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": null,
+        "recall3": null,
+        "escalation_match": true,
+        "tool_success": 1,
+        "answered": false,
+        "latency_ms": 94.48
+      }
+    },
+    {
+      "case": 125,
+      "mode": "Standard RAG",
+      "expected": [
+        "Authentication",
+        "P3",
+        "K03",
+        "review"
+      ],
+      "prediction": {
+        "category": "Authentication",
+        "product": "Relay",
+        "priority": "P3",
+        "severity": "Moderate",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K03",
+        "K14",
+        "K13"
+      ],
+      "response": "Check the token expiry time. Request a fresh token through the approved client and retry one read. [K03]",
+      "reason": "",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": null,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 0.468
+      }
+    },
+    {
+      "case": 125,
+      "mode": "Agentic RAG",
+      "expected": [
+        "Authentication",
+        "P3",
+        "K03",
+        "review"
+      ],
+      "prediction": {
+        "category": "Authentication",
+        "product": "Relay",
+        "priority": "P3",
+        "severity": "Moderate",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K03",
+        "K14",
+        "K13"
+      ],
+      "response": "Hello,\nThe cause is unconfirmed. Please try these checks.\nRelay service status is Operational [service].\nYour Scale subscription is Active [subscription].\nCheck the token expiry time. Request a fresh token through the approved client and retry one read. [K03]\nPlease let us know what happens.",
+      "reason": "",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": 1,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 115.063
+      }
+    },
+    {
+      "case": 126,
+      "mode": "Standard RAG",
+      "expected": [
+        "Login",
+        "P3",
+        "K02",
+        "review"
+      ],
+      "prediction": {
+        "category": "Login",
+        "product": "Desk",
+        "priority": "P3",
+        "severity": "Moderate",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K02",
+        "K11",
+        "K01"
+      ],
+      "response": "Compare the identity provider callback with the Desk sign-in URL. Ask an administrator to review the SSO event time. [K02]",
+      "reason": "",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": null,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 0.591
+      }
+    },
+    {
+      "case": 126,
+      "mode": "Agentic RAG",
+      "expected": [
+        "Login",
+        "P3",
+        "K02",
+        "review"
+      ],
+      "prediction": {
+        "category": "Login",
+        "product": "Desk",
+        "priority": "P3",
+        "severity": "Moderate",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "escalate",
+      "sources": [
+        "K02",
+        "K11",
+        "K01"
+      ],
+      "response": "The cause is unconfirmed. A support engineer needs to investigate.",
+      "reason": "Check entitlement first",
+      "failures": [
+        "escalation_match"
+      ],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": false,
+        "tool_success": 1,
+        "answered": false,
+        "latency_ms": 110.728
+      }
+    },
+    {
+      "case": 127,
+      "mode": "Standard RAG",
+      "expected": [
+        "Usage",
+        "P4",
+        "K16",
+        "review"
+      ],
+      "prediction": {
+        "category": "Usage",
+        "product": "Desk",
+        "priority": "P4",
+        "severity": "Low",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K16",
+        "K05"
+      ],
+      "response": "Open the dashboard sharing panel. Preview viewer access and select an approved team. [K16]",
+      "reason": "",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": null,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 0.638
+      }
+    },
+    {
+      "case": 127,
+      "mode": "Agentic RAG",
+      "expected": [
+        "Usage",
+        "P4",
+        "K16",
+        "review"
+      ],
+      "prediction": {
+        "category": "Usage",
+        "product": "Desk",
+        "priority": "P4",
+        "severity": "Low",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K16",
+        "K05"
+      ],
+      "response": "Hello,\nThe cause is unconfirmed. Please try these checks.\nDesk service status is Operational [service].\nYour Team subscription is Active [subscription].\nOpen the dashboard sharing panel. Preview viewer access and select an approved team. [K16]\nPlease let us know what happens.",
+      "reason": "",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": 1,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 115.446
+      }
+    },
+    {
+      "case": 128,
+      "mode": "Standard RAG",
+      "expected": [
+        "Authentication",
+        "P3",
+        "K03",
+        "review"
+      ],
+      "prediction": {
+        "category": "Authentication",
+        "product": "Relay",
+        "priority": "P3",
+        "severity": "Moderate",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K03",
+        "K14",
+        "K13"
+      ],
+      "response": "Check the token expiry time. Request a fresh token through the approved client and retry one read. [K03]",
+      "reason": "",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": null,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 0.408
+      }
+    },
+    {
+      "case": 128,
+      "mode": "Agentic RAG",
+      "expected": [
+        "Authentication",
+        "P3",
+        "K03",
+        "review"
+      ],
+      "prediction": {
+        "category": "Authentication",
+        "product": "Relay",
+        "priority": "P3",
+        "severity": "Moderate",
+        "questions": [],
+        "origin": "Rule prediction"
+      },
+      "route": "review",
+      "sources": [
+        "K03",
+        "K14",
+        "K13"
+      ],
+      "response": "Hello,\nThe cause is unconfirmed. Please try these checks.\nRelay service status is Operational [service].\nYour Scale subscription is Active [subscription].\nCheck the token expiry time. Request a fresh token through the approved client and retry one read. [K03]\nPlease let us know what happens.",
+      "reason": "",
+      "failures": [],
+      "metrics": {
+        "classification": true,
+        "priority": true,
+        "top1": true,
+        "recall3": true,
+        "escalation_match": true,
+        "tool_success": 1,
+        "answered": true,
+        "citation_valid": true,
+        "grounded": true,
+        "unsupported": 0,
+        "latency_ms": 109.521
+      }
+    }
+  ]
+}

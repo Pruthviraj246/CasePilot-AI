@@ -1,0 +1,28 @@
+101|Login|P3|K01|review
+102|Login|P1|K02|escalate
+103|Authentication|P2|K03|review
+104|Authentication|P3|K04|review
+105|Permissions|P2|K05|review
+106|Permissions|P3|K06|review
+107|Subscription|P2|K07|review
+108|Subscription|P3|K08|review
+109|Import|P3|K09|review
+110|Import|P2|K10|review
+111|Configuration|P3|K11|review
+112|Configuration|P3|K12|review
+113|Rate limit|P1|K13|escalate
+114|Rate limit|P2|K13|review
+115|Integration|P3|K14|review
+116|Integration|P3|K17|review
+117|Missing records|P3|K15|review
+118|Missing records|P2|K18|review
+119|Usage|P4|K16|review
+120|Usage|P4|K16|review
+121|Login|P3|K01|review
+122|Integration|P3|K14|escalate
+123|Login|P3|K01|escalate
+124|Unknown|P3|-|escalate
+125|Authentication|P3|K03|review
+126|Login|P3|K02|review
+127|Usage|P4|K16|review
+128|Authentication|P3|K03|review
